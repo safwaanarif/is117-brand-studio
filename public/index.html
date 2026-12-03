@@ -3,253 +3,203 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NULLSET — Standard Issue White T-Shirt</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="shop.js" defer></script>
+    <title>NULLSET — The Zero-Distraction White T-Shirt (Build A/B)</title>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header class="studio-header">
-      <div class="studio-bar">
-        <a class="brand-logo" href="index.html" aria-label="NULLSET Home">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect
-              x="2"
-              y="2"
-              width="20"
-              height="20"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <line
-              x1="4"
-              y1="20"
-              x2="20"
-              y2="4"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-          </svg>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-mark" href="./index.html">
+          <span class="brand-box" aria-hidden="true"></span>
           <span>NULLSET</span>
         </a>
-        <nav class="studio-nav" aria-label="Primary">
-          <a href="index.html" aria-current="page">Storefront</a>
-          <a href="styleguide.html">Style Guide</a>
-          <a href="studio.html">Studio Overview</a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="./index.html">Storefront</a>
+          <a href="https://github.com/safwaanarif/is117-brand-studio/blob/main/SPEC.md" target="_blank" rel="noopener">SPEC &amp; Plan</a>
+          <a href="https://github.com/safwaanarif/is117-brand-studio" target="_blank" rel="noopener">GitHub Repo</a>
         </nav>
       </div>
     </header>
 
-    <main id="main-content" class="page-shell">
-      <article class="product-page">
-        <div class="product-info">
-          <header class="product-header">
-            <p class="eyebrow">ISSUE 01 // STANDARD UNIFORM</p>
-            <h1 class="product-title">The Zero-Distraction White T-Shirt</h1>
-            <p class="tagline">
-              Restrained, everyday baseline garment built for predictable fit
-              and clear specifications.
+    <div class="ab-banner">
+      <div class="ab-inner">
+        <span class="ab-label">Review 3 · Build A/B Comparison Mode</span>
+        <div class="ab-buttons" role="group" aria-label="Switch Storefront Version">
+          <button type="button" id="btn-version-a" class="ab-btn" aria-pressed="true">
+            Version A: Spec-First Storefront
+          </button>
+          <button type="button" id="btn-version-b" class="ab-btn" aria-pressed="false">
+            Version B: Context &amp; Audience First
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Version B Story Section (Shown when Version B is active) -->
+      <section id="story-frame" class="story-frame" aria-labelledby="story-heading" hidden>
+        <p class="eyebrow">VERSION B // SAME SHIRT, AUDIENCE CONTEXT FIRST</p>
+        <h2 id="story-heading" style="margin: 0 0 0.5rem;">Why One Standard White Crew-Neck?</h2>
+        <p style="margin: 0; color: var(--muted);">
+          Instead of chasing seasonal drops or inflated fabric claims, NULLSET focuses on a single repeatable baseline garment. Compare how it fits your daily routine before selecting a size below.
+        </p>
+        <div class="story-grid">
+          <div class="story-card">
+            <h3>For Remote Technical Workflows</h3>
+            <p>Eliminates morning wardrobe friction with a clean, neutral crew-neck silhouette suited for video calls and desk focus.</p>
+          </div>
+          <div class="story-card">
+            <h3>For Campus &amp; Daily Repetition</h3>
+            <p>Predictable sizing and transparent care rules—with unverified GSM or shrinkage numbers strictly excluded.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="product-grid">
+        <!-- Left Column: Visual Schematic & Verified Specs -->
+        <div>
+          <div class="garment-card">
+            <div class="garment-canvas">
+              <svg viewBox="0 0 220 200" role="img" aria-label="Technical flat schematic of the NULLSET white crew-neck T-shirt">
+                <path
+                  d="M65 22 L88 14 Q110 26 132 14 L155 22 L202 54 L182 86 L156 68 L156 184 L64 184 L64 68 L38 86 L18 54 Z"
+                  fill="#ffffff"
+                  stroke="#2b3a42"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <path d="M88 14 Q110 34 132 14" fill="none" stroke="#2b3a42" stroke-width="2.5" />
+                <line x1="64" y1="174" x2="156" y2="174" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3" />
+              </svg>
+            </div>
+            <span class="sku-tag">SKU: NS-001 // OPTICAL WHITE</span>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              Technical flat illustration — single baseline SKU
             </p>
-          </header>
-
-          <p class="product-lead">
-            Designed for remote technical workflows and daily repetition. No
-            seasonal graphics, no unverified performance claims—just a single,
-            consistent white crew-neck silhouette.
-          </p>
-
-          <div class="price-line">
-            <span class="price">$38.00</span>
-            <span class="price-note"
-              >Baseline unit price (Demo storefront)</span
-            >
           </div>
 
-          <form id="product-form" novalidate>
-            <fieldset
-              class="size-group"
-              aria-describedby="size-hint size-error"
-            >
-              <legend class="size-legend">Select Size</legend>
-              <p id="size-hint" class="size-hint">
-                Standard unisex block. Choose a size before adding to the demo
-                bag.
-              </p>
-              <div class="size-options" role="radiogroup" aria-label="Sizes">
-                <label class="size-pill">
+          <section class="specs-panel" aria-labelledby="specs-heading">
+            <h2 id="specs-heading">Verified Baseline Specifications</h2>
+            <dl class="spec-list">
+              <div class="spec-item">
+                <dt>Colorway</dt>
+                <dd>Optical White (Single SKU)</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Construction</dt>
+                <dd>Crew-neck short-sleeve silhouette</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Material &amp; Wash Data</dt>
+                <dd>Pending supplier verification (unverified GSM and wash-shrinkage estimates excluded per SPEC boundary)</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Care Baseline</dt>
+                <dd>Machine wash cold, lay flat or hang dry</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <!-- Right Column: Interactive Checkout & Persistent Order History -->
+        <section class="buy-panel" aria-labelledby="product-title">
+          <p class="eyebrow">ISSUE 01 // STANDARD UNIFORM</p>
+          <h1 id="product-title">The Zero-Distraction White T-Shirt</h1>
+          <p class="lead">
+            Restrained, everyday baseline garment built for predictable fit and clear specifications. No seasonal graphics, no unverified performance claims.
+          </p>
+
+          <div class="price-row">
+            <span class="price-amount">$38.00</span>
+            <span class="price-note">Baseline unit price (Demo storefront)</span>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <fieldset class="field-group">
+              <legend class="field-label">1. Select Size</legend>
+              <span class="field-hint">Standard unisex block. Choose a size before placing a demo order.</span>
+              <div class="size-options">
+                <label class="size-option">
                   <input type="radio" name="size" value="S" />
-                  <span class="size-text">S</span>
+                  <span>S</span>
                 </label>
-                <label class="size-pill">
+                <label class="size-option">
                   <input type="radio" name="size" value="M" />
-                  <span class="size-text">M</span>
+                  <span>M</span>
                 </label>
-                <label class="size-pill">
+                <label class="size-option">
                   <input type="radio" name="size" value="L" />
-                  <span class="size-text">L</span>
+                  <span>L</span>
                 </label>
-                <label class="size-pill">
+                <label class="size-option">
                   <input type="radio" name="size" value="XL" />
-                  <span class="size-text">XL</span>
+                  <span>XL</span>
                 </label>
               </div>
-              <p
-                id="size-error"
-                class="form-error"
-                role="alert"
-                aria-live="polite"
-                hidden
-              >
-                Choose a size before adding the shirt to your demo bag.
-              </p>
             </fieldset>
 
-            <div class="form-actions">
-              <button type="submit" class="button-primary">
-                Add to Demo Bag
-              </button>
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="quantity">2. Quantity</label>
+                <select id="quantity" name="quantity" class="control-input">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="demo-email">3. Demo Email (Fake Info Only)</label>
+                <input
+                  type="email"
+                  id="demo-email"
+                  name="demoEmail"
+                  class="control-input"
+                  placeholder="demo@example.test"
+                  required
+                />
+              </div>
             </div>
-            <p class="demo-caption">
-              Interactive prototype only — no payment or personal data is
-              collected.
+
+            <div class="summary-box" aria-live="polite">
+              <div class="summary-line">
+                <span>Selected Size</span>
+                <strong id="summary-size">None selected</strong>
+              </div>
+              <div class="summary-line">
+                <span id="summary-math">1 × $38.00</span>
+                <span id="summary-subtotal">$38.00</span>
+              </div>
+              <div class="summary-line">
+                <span>Demo Shipping</span>
+                <span>$0.00</span>
+              </div>
+              <div class="summary-total">
+                <span>Estimated Total</span>
+                <span id="summary-total">$38.00</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Place Demo Order</button>
+            <p style="margin: 0.65rem 0 0; font-size: 0.8rem; color: var(--muted);">
+              Interactive prototype — no real payment or personal data is collected. Orders save to browser storage and persist after page reload.
             </p>
           </form>
-        </div>
 
-        <aside class="demo-bag" aria-label="Demo Shopping Bag">
-          <p class="demo-flag">Session State</p>
-          <h2 class="bag-title">
-            Demo Bag <span id="bag-count" class="bag-count">0</span>
-          </h2>
-          <p id="bag-status" class="bag-status" aria-live="polite">
-            Your demo bag is currently empty.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <p class="bag-note">
-            Items persist only in memory for this browser session.
-          </p>
-          <button
-            type="button"
-            id="clear-bag"
-            class="button-secondary"
-            disabled
-          >
-            Empty Bag
-          </button>
-        </aside>
+          <div id="feedback-banner" role="status" aria-live="polite"></div>
 
-        <section class="product-details" aria-labelledby="specs-heading">
-          <h2 id="specs-heading" class="section-title">
-            Verified Baseline Specifications
-          </h2>
-          <dl class="meta-list">
-            <dt>Colorway</dt>
-            <dd>Optical White (Single SKU)</dd>
-            <dt>Construction</dt>
-            <dd>Crew-neck short-sleeve silhouette</dd>
-            <dt>Material &amp; Wash Data</dt>
-            <dd>
-              Pending supplier verification (unverified GSM and wash-shrinkage
-              estimates removed per SPEC boundary)
-            </dd>
-            <dt>Care Baseline</dt>
-            <dd>Machine wash cold, lay flat or hang dry</dd>
-          </dl>
+          <section class="history-panel" aria-labelledby="history-heading">
+            <div class="history-header">
+              <h2 id="history-heading">Demo Order History (<span id="order-count">0</span>)</h2>
+              <button type="button" id="clear-history" class="btn-secondary">Clear History</button>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
         </section>
-      </article>
-
-      <section class="directions-section" aria-labelledby="directions-heading">
-        <div class="directions-header">
-          <p class="eyebrow">SAME SHIRT, DIFFERENT STORY</p>
-          <h2 id="directions-heading" class="section-title">
-            Visual Direction Comparison
-          </h2>
-          <p class="directions-intro">
-            Comparing two positioning frames for the identical white T-shirt
-            without altering underlying product facts.
-          </p>
-        </div>
-
-        <div class="directions-grid">
-          <article class="direction-card direction-active">
-            <span class="direction-badge">Direction A — Selected</span>
-            <h3>Deliberate Everyday Uniform (The Sage)</h3>
-            <p>
-              High-contrast paper-and-slate palette, monospace metadata, and
-              explicit disclosure of what is verified versus unverified. Built
-              for remote technical workers who want zero decision fatigue.
-            </p>
-            <ul class="direction-traits">
-              <li>
-                <strong>Palette:</strong> Warm Off-White (#FAF9F6) &amp; Deep
-                Slate (#2B3A42)
-              </li>
-              <li>
-                <strong>Tone:</strong> Objective, restrained,
-                specification-first
-              </li>
-              <li>
-                <strong>Trade-off:</strong> Prioritizes clarity over emotional
-                lifestyle storytelling
-              </li>
-            </ul>
-          </article>
-
-          <article class="direction-card direction-alt">
-            <span class="direction-badge">Direction B — Alternative</span>
-            <h3>Lifestyle-Led Minimalist (The Creator)</h3>
-            <p>
-              Soft editorial warmth, relaxed narrative framing, and focus on
-              daily routine and personal expression. Built for budget-conscious
-              students seeking an adaptable wardrobe staple.
-            </p>
-            <ul class="direction-traits">
-              <li>
-                <strong>Palette:</strong> Warm Sand (#F3EFEA) &amp; Espresso Ink
-                (#2C2520)
-              </li>
-              <li>
-                <strong>Tone:</strong> Conversational, approachable,
-                context-driven
-              </li>
-              <li>
-                <strong>Trade-off:</strong> Warmer first impression, but hides
-                technical comparison details
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="studio-callout" aria-labelledby="guide-callout-heading">
-        <p class="studio-kicker">Design System Documentation</p>
-        <h2 id="guide-callout-heading" class="studio-title">
-          Inspect Live Tokens &amp; Typography
-        </h2>
-        <p class="studio-copy">
-          Review the shared color contrast ratios, focus states, and reusable
-          components powering NULLSET.
-        </p>
-        <a class="button-accent" href="styleguide.html"
-          >Open Live Style Guide</a
-        >
-      </section>
+      </div>
     </main>
 
-    <footer class="studio-footer">
-      <div class="footer-inner">
-        <p>NULLSET — IS117 Brand Studio (Same Shirt, Different Story)</p>
-        <p>
-          All product claims restricted to verified baseline facts per SPEC.md.
-        </p>
-      </div>
-    </footer>
+    <script src="./shop.js"></script>
   </body>
 </html>

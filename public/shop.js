@@ -1,61 +1,156 @@
-"use strict";
+const UNIT_PRICE = 38;
+const STORAGE_KEY = "nullset_demo_orders_v1";
 
-(() => {
-  const form = document.querySelector("#product-form");
-  if (!form) return;
+const btnVersionA = document.getElementById("btn-version-a");
+const btnVersionB = document.getElementById("btn-version-b");
+const storyFrame = document.getElementById("story-frame");
 
-  const sizeError = document.querySelector("#size-error");
-  const bagCount = document.querySelector("#bag-count");
-  const bagStatus = document.querySelector("#bag-status");
-  const bagItems = document.querySelector("#bag-items");
-  const clearBag = document.querySelector("#clear-bag");
-  const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
+const form = document.getElementById("checkout-form");
+const quantitySelect = document.getElementById("quantity");
+const emailInput = document.getElementById("demo-email");
+const summarySize = document.getElementById("summary-size");
+const summaryMath = document.getElementById("summary-math");
+const summarySubtotal = document.getElementById("summary-subtotal");
+const summaryTotal = document.getElementById("summary-total");
+const feedbackBanner = document.getElementById("feedback-banner");
+const historyList = document.getElementById("history-list");
+const orderCount = document.getElementById("order-count");
+const clearHistoryBtn = document.getElementById("clear-history");
 
-  const renderBag = () => {
-    bagCount.textContent = String(bag.length);
-    clearBag.disabled = bag.length === 0;
-    bagItems.replaceChildren();
-    sizes.forEach((size) => {
-      const quantity = bag.filter((item) => item === size).length;
-      if (!quantity) return;
-      const item = document.createElement("li");
-      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
-      bagItems.append(item);
-    });
-  };
+let activeVersion = "Version A";
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const selected = form.querySelector('input[name="size"]:checked');
-    if (!selected || !sizes.includes(selected.value)) {
-      sizeError.hidden = false;
-      form.querySelectorAll('input[name="size"]').forEach((input) => {
-        input.setAttribute("aria-invalid", "true");
-      });
-      form.querySelector('input[name="size"]').focus();
-      return;
-    }
+function setVersion(version) {
+  activeVersion = version;
+  const isB = version === "Version B";
+  storyFrame.hidden = !isB;
+  btnVersionA.setAttribute("aria-pressed", String(!isB));
+  btnVersionB.setAttribute("aria-pressed", String(isB));
+}
 
-    sizeError.hidden = true;
-    bag.push(selected.value);
-    renderBag();
-    const itemWord = bag.length === 1 ? "item" : "items";
-    bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+btnVersionA.addEventListener("click", () => setVersion("Version A"));
+btnVersionB.addEventListener("click", () => setVersion("Version B"));
+
+function getSelectedSize() {
+  const checked = form.querySelector('input[name="size"]:checked');
+  return checked ? checked.value : "";
+}
+
+function updateSummary() {
+  const size = getSelectedSize();
+  const qty = Number(quantitySelect.value) || 1;
+  const total = qty * UNIT_PRICE;
+
+  summarySize.textContent = size || "None selected";
+  summaryMath.textContent = `${qty} × $${UNIT_PRICE}.00`;
+  summarySubtotal.textContent = `$${total}.00`;
+  summaryTotal.textContent = `$${total}.00`;
+}
+
+form.addEventListener("change", updateSummary);
+
+function loadOrders() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOrders(orders) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+}
+
+function renderOrders() {
+  const orders = loadOrders();
+  orderCount.textContent = String(orders.length);
+  historyList.innerHTML = "";
+
+  if (orders.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "history-item";
+    empty.textContent = "No demo orders saved yet. Place an order above to test reload persistence.";
+    historyList.appendChild(empty);
+    return;
+  }
+
+  for (const order of orders) {
+    const li = document.createElement("li");
+    li.className = "history-item";
+
+    const left = document.createElement("span");
+    const refSpan = document.createElement("span");
+    refSpan.className = "history-ref";
+    refSpan.textContent = order.ref;
+    left.appendChild(refSpan);
+    left.appendChild(
+      document.createTextNode(` · Size ${order.size} · Qty ${order.qty} (${order.version})`)
+    );
+
+    const right = document.createElement("strong");
+    right.textContent = `$${order.total}.00`;
+
+    li.appendChild(left);
+    li.appendChild(right);
+    historyList.appendChild(li);
+  }
+}
+
+function showMessage(text, type) {
+  feedbackBanner.className = `alert ${type === "error" ? "alert-error" : "alert-success"}`;
+  feedbackBanner.textContent = text;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const size = getSelectedSize();
+  const qty = Number(quantitySelect.value);
+  const email = emailInput.value.trim();
+
+  if (!size) {
+    showMessage("Error: Please select a T-shirt size (S, M, L, or XL) before placing a demo order.", "error");
+    return;
+  }
+
+  if (!Number.isInteger(qty) || qty < 1 || qty > 5) {
+    showMessage("Error: Quantity must be between 1 and 5.", "error");
+    return;
+  }
+
+  if (!email || !email.includes("@") || !email.includes(".")) {
+    showMessage("Error: Enter a valid demo email format (for example, demo@example.test).", "error");
+    return;
+  }
+
+  const total = qty * UNIT_PRICE;
+  const randomCode = Math.floor(1000 + Math.random() * 9000);
+  const ref = `NS-2026-${randomCode}`;
+
+  const orders = loadOrders();
+  orders.unshift({
+    ref,
+    size,
+    qty,
+    total,
+    version: activeVersion,
+    createdAt: new Date().toLocaleTimeString(),
   });
+  saveOrders(orders);
+  renderOrders();
 
-  form.addEventListener("change", () => {
-    sizeError.hidden = true;
-    form.querySelectorAll('input[name="size"]').forEach((input) => {
-      input.removeAttribute("aria-invalid");
-    });
-  });
+  showMessage(
+    `Confirmed! Order ${ref} (${size} × ${qty}, Total: $${total}.00) saved via ${activeVersion}. Reload the page to verify persistence.`,
+    "success"
+  );
+  emailInput.value = "";
+});
 
-  clearBag.addEventListener("click", () => {
-    bag.length = 0;
-    renderBag();
-    bagStatus.textContent =
-      "Your demo bag is empty. Choose a size to try it again.";
-    form.querySelector('input[name="size"]:checked')?.focus();
-  });
-})();
+clearHistoryBtn.addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  feedbackBanner.className = "";
+  feedbackBanner.textContent = "";
+  renderOrders();
+});
+
+updateSummary();
+renderOrders();
