@@ -89,6 +89,20 @@ Scope: turn the working neutral storefront into the chosen brand's first coheren
 - **AI Help:** Gemini assisted in structuring the comparison table and SQLite endpoint plan; all brand decisions, user stories, and checks were verified against `docs/research.md` and `SPEC.md`.
 - **SQLite Backend Plan:** Extend `server.mjs` using Node's native `node:sqlite` (`DatabaseSync`) following the course _Campus Cotton_ SQLite starter pattern (`POST /api/orders` to insert validated orders and `GET /api/orders` to list saved orders). Server calculates price from its own constant (`38`) rather than trusting client-submitted totals. Added `data/` and `*.db` to `.gitignore` so local test order databases are never committed to GitHub. Note: Static GitHub Pages preview cannot execute SQLite and will display a clear notice that persistence requires running `npm start` locally.
 
+## Build A/B
+
+- **Build Date:** December 3, 2026
+- **Live Storefront (Version A & Version B Toggle):** https://safwaanarif.github.io/is117-brand-studio/public/
+- **Repository:** https://github.com/safwaanarif/is117-brand-studio
+- **Chosen Launch Version:** **Version A (Spec-First Storefront)** — places size selection (`S–XL`), quantity (`1–5`), itemized pricing (`qty × $38.00`), and simulated checkout immediately above the fold for fast conversion, whereas Version B places audience framing cards above the fold before the purchase controls.
+- **Verification & Demo Order Check Results:**
+  1. **Size, Quantity & Total Math:** Selected `M` and quantity `2` in both Version A and Version B; itemized summary updated dynamically to `Size: M`, `2 × $38.00 = $76.00`, `$0.00` demo shipping, and `$76.00` total prior to checkout.
+  2. **Invalid Entry Handling:** Submitted form without selecting a size and with a malformed email address; inline error banner blocked submission and wrote zero invalid entries to `localStorage`.
+  3. **Demo Order & Reload Persistence (`localStorage`):** Placed a demo order with fake email `demo@example.test`, copied the generated order reference (`NS-2026-XXXX`) and total, reloaded the page (`F5`) in the same browser, and verified both persisted in **Demo Order History**.
+  4. **Accessibility & Mobile Viewport:** Verified `:focus-visible` keyboard outlines across radio size pills, inputs, and Version A/B toggle buttons, with zero horizontal overflow at `375px` width.
+- **Classmate Walkthrough & Peer Issue:** Tracked in GitHub Issue #14 (`https://github.com/safwaanarif/is117-brand-studio/issues/14`) — requested an uncoached purchase walkthrough across Version A and Version B to record any hesitation points.
+- **AI Help Disclosure:** Gemini assisted with CSS grid layout, `localStorage` persistence logic in `public/shop.js`, and check documentation; all code and browser persistence behaviors were verified locally and on GitHub Pages.
+
 ## Evidence
 
 - Storefront branding, two visual direction previews, and verified baseline specs updated in `public/index.html` and `public/styles.css`.
