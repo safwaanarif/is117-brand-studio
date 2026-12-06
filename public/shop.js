@@ -1,5 +1,6 @@
 const UNIT_PRICE = 38;
 const STORAGE_KEY = "nullset_demo_orders_v1";
+const VERSION_STORAGE_KEY = "nullset_active_version_v1";
 
 const btnVersionA = document.getElementById("btn-version-a");
 const btnVersionB = document.getElementById("btn-version-b");
@@ -17,11 +18,12 @@ const historyList = document.getElementById("history-list");
 const orderCount = document.getElementById("order-count");
 const clearHistoryBtn = document.getElementById("clear-history");
 
-let activeVersion = "Version A";
+let activeVersion = localStorage.getItem(VERSION_STORAGE_KEY) || "Version A";
 
 function setVersion(version) {
-  activeVersion = version;
-  const isB = version === "Version B";
+  activeVersion = version === "Version B" ? "Version B" : "Version A";
+  localStorage.setItem(VERSION_STORAGE_KEY, activeVersion);
+  const isB = activeVersion === "Version B";
   storyFrame.hidden = !isB;
   btnVersionA.setAttribute("aria-pressed", String(!isB));
   btnVersionB.setAttribute("aria-pressed", String(isB));
@@ -29,6 +31,7 @@ function setVersion(version) {
 
 btnVersionA.addEventListener("click", () => setVersion("Version A"));
 btnVersionB.addEventListener("click", () => setVersion("Version B"));
+setVersion(activeVersion);
 
 function getSelectedSize() {
   const checked = form.querySelector('input[name="size"]:checked');
