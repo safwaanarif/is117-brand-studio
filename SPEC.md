@@ -103,6 +103,15 @@ Scope: turn the working neutral storefront into the chosen brand's first coheren
 - **Classmate Walkthrough & Peer Issue:** Tracked in GitHub Issue #14 (`https://github.com/safwaanarif/is117-brand-studio/issues/14`) — requested an uncoached purchase walkthrough across Version A and Version B to record any hesitation points.
 - **AI Help Disclosure:** Gemini assisted with CSS grid layout, `localStorage` persistence logic in `public/shop.js`, and check documentation; all code and browser persistence behaviors were verified locally and on GitHub Pages.
 
+## Improve
+
+- **Review Date:** December 6, 2026
+- **Peer Feedback Issue:** https://github.com/safwaanarif/is117-brand-studio/issues/14
+- **What Was Found:** Walkthrough across Version A and Version B confirmed size selection (`S–XL`), quantity math (`1–5 × $38.00`), invalid email validation, Version A/B switching, and `localStorage` order persistence across reloads all functioned properly, while clarifying the fake-email format directly next to the submit button reduces hesitation for first-time demo testers.
+- **Improvement Made & Commit:** Updated `public/index.html` below the **Place Demo Order** button to specify the required size range (`S–XL`) and give a concrete fake email example (`demo@example.test`) (`Fixes #14`).
+- **Retest Verification:** Reloaded `https://safwaanarif.github.io/is117-brand-studio/public/` on GitHub Pages, verified the updated helper text renders cleanly in both Version A and Version B, placed a test order with `demo@example.test`, reloaded (`F5`), and confirmed the order reference and total persisted in **Demo Order History**.
+- **AI Help Disclosure:** Gemini assisted with copy clarity and documenting this section; all HTML edits and live GitHub Pages checks were verified manually.
+
 ## Evidence
 
 - Storefront branding, two visual direction previews, and verified baseline specs updated in `public/index.html` and `public/styles.css`.
