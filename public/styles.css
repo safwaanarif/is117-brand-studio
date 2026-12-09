@@ -1,16 +1,12 @@
 :root {
-  --bg: #faf9f6;
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --surface-alt: #f3f1ec;
-  --text: #111827;
-  --muted: #4b5563;
-  --accent: #2b3a42;
-  --accent-hover: #1b262c;
-  --border: #d6d3cb;
-  --error-bg: #fef2f2;
-  --error-text: #991b1b;
-  --success-bg: #f0fdf4;
-  --success-text: #166534;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1e3a8a;
+  --accent-hover: #1d4ed8;
+  --tag-bg: #dbeafe;
+  --border: #cbd5e1;
 }
 
 * {
@@ -100,9 +96,9 @@ select:focus-visible {
 
 /* A/B Bar */
 .ab-banner {
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-  padding: 0.75rem 1.5rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 3px solid #1d4ed8;
 }
 
 .ab-inner {
