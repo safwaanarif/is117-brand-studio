@@ -103,7 +103,7 @@
         </div>
       </section>
 
-      <!-- Version B Story Section (Shown when Version B is active) -->
+      <!-- Version B Story Section -->
       <section id="story-frame" class="story-frame" aria-labelledby="story-heading" hidden>
         <p class="eyebrow">VERSION B // SAME SHIRT, AUDIENCE CONTEXT FIRST</p>
         <h2 id="story-heading" style="margin: 0 0 0.5rem;">Why One Everyday Crew-Neck?</h2>
@@ -123,7 +123,6 @@
       </section>
 
       <div class="product-grid">
-        <!-- Left Column: Visual Schematic & Verified Specs -->
         <div>
           <div class="garment-card">
             <div class="garment-canvas">
@@ -168,7 +167,6 @@
           </section>
         </div>
 
-        <!-- Right Column: Interactive Checkout & Persistent Order History -->
         <section id="buy-panel" class="buy-panel" aria-labelledby="product-title">
           <p class="eyebrow">ISSUE 01 // EVERYDAY ROTATION</p>
           <h2 id="product-title" style="margin: 0 0 0.75rem; font-size: 1.75rem;">The Everyday Crew-Neck T-Shirt</h2>
@@ -269,7 +267,6 @@
 
     <script src="./shop.js"></script>
     <script>
-      // Interactive colorway swatches
       document.querySelectorAll('.swatch-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.swatch-btn').forEach((b) => b.setAttribute('aria-checked', 'false'));
@@ -287,7 +284,6 @@
         });
       });
 
-      // Chest detail toggle (Minimal Mark vs. Blank)
       document.querySelectorAll('[data-graphic]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-graphic]').forEach((b) => b.classList.remove('active'));
@@ -296,7 +292,6 @@
         });
       });
 
-      // Quick Fit Helper pulse animation
       document.querySelectorAll('[data-rec]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-rec]').forEach((b) => b.classList.remove('active'));
@@ -304,7 +299,7 @@
           const target = document.querySelector(`.size-option[data-size="${btn.dataset.rec}"]`);
           if (target) {
             target.classList.remove('recommended');
-            void target.offsetWidth; // trigger reflow to restart animation
+            void target.offsetWidth;
             target.classList.add('recommended');
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }

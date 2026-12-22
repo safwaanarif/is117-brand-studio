@@ -258,7 +258,7 @@ select:focus-visible {
   transform: scale(1.06);
 }
 
-/* Version B Story Framing (Hidden in Version A) */
+/* Version B Story Framing */
 .story-frame {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -318,7 +318,6 @@ select:focus-visible {
   }
 }
 
-/* Left Column: Garment Schematic Card & Specs */
 .garment-card,
 .specs-panel,
 .buy-panel {
@@ -696,25 +695,4 @@ h1 {
 .history-ref {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-weight: 700;
-}
-
-/* Slide-Over Bag Drawer */
-.cart-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(400px, 92vw);
-  height: 100vh;
-  background: var(--surface);
-  box-shadow: -12px 0 40px rgba(24, 24, 27, 0.16);
-  transform: translateX(100%);
-  transition: transform 0.38s var(--ease-spring);
-  z-index: 1000;
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.cart-drawer.open {
-  transform: translateX(0);
 }
