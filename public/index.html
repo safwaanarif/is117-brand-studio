@@ -89,6 +89,146 @@
         color: #0f172a !important;
         border-top: 4px solid #0d9488 !important;
       }
+
+      /* Slide-Over Cart Drawer Styles */
+      .cart-nav-btn {
+        background: #2dd4bf !important;
+        color: #042f2e !important;
+        border: none !important;
+        border-radius: 6px !important;
+        padding: 0.35rem 0.75rem !important;
+        font-weight: 800 !important;
+        font-size: 0.85rem !important;
+        cursor: pointer !important;
+      }
+      .cart-nav-btn span {
+        color: #042f2e !important;
+      }
+      .cart-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.55);
+        z-index: 999;
+      }
+      .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(400px, 94vw);
+        height: 100vh;
+        background: #ffffff;
+        color: #0f172a;
+        box-shadow: -12px 0 36px rgba(2, 6, 23, 0.25);
+        padding: 1.5rem;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+      .cart-backdrop[hidden],
+      .cart-drawer[hidden] {
+        display: none !important;
+      }
+      .cart-drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 0.75rem;
+      }
+      .cart-drawer-header h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #0f172a;
+      }
+      .cart-close-btn {
+        background: none;
+        border: none;
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+        color: #475569;
+      }
+      .cart-items {
+        display: grid;
+        gap: 0.85rem;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 1rem;
+      }
+      .cart-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .cart-item-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin: 0;
+        color: #0f172a;
+      }
+      .cart-item-meta {
+        font-size: 0.84rem;
+        color: #475569;
+        margin: 0.15rem 0 0;
+      }
+      .cart-remove-btn {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #0f172a;
+      }
+      .cart-remove-btn:hover {
+        border-color: #ef4444;
+        color: #b91c1c;
+      }
+      .cart-totals {
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.95rem;
+        color: #0f172a;
+      }
+      .cart-checkout-form {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: auto;
+      }
+      .btn-checkout-primary {
+        width: 100%;
+        padding: 0.85rem;
+        background: #0d9488;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-checkout-primary:hover {
+        background: #0f766e;
+      }
+      .btn-apple-pay {
+        width: 100%;
+        padding: 0.85rem;
+        background: #000000;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cart-disclaimer {
+        font-size: 0.78rem;
+        color: #475569;
+        margin: 0;
+        line-height: 1.4;
+      }
     </style>
   </head>
   <body>
@@ -102,6 +242,9 @@
           <a href="./index.html">Storefront</a>
           <a href="https://github.com/safwaanarif/is117-brand-studio/blob/main/SPEC.md" target="_blank" rel="noopener">SPEC &amp; Plan</a>
           <a href="https://github.com/safwaanarif/is117-brand-studio" target="_blank" rel="noopener">GitHub Repo</a>
+          <button type="button" id="open-cart-btn" class="cart-nav-btn">
+            Cart (<span id="nav-cart-count">0</span>)
+          </button>
         </nav>
       </div>
     </header>
@@ -122,52 +265,53 @@
 
     <main class="container">
       <section class="THREADLINE-hero" aria-label="THREADLINE Storefront Hero">
-      <div class="THREADLINE-mockup-card">
-        <div class="THREADLINE-mockup-meta">
-          <span>THREADLINE / 001</span>
-          <span>DESK TO CAMPUS</span>
+        <div class="THREADLINE-mockup-card">
+          <div class="THREADLINE-mockup-meta">
+            <span>THREADLINE / 001</span>
+            <span>DESK TO CAMPUS</span>
+          </div>
+          <svg viewBox="0 0 320 300" style="width: 100%; height: auto; display: block;" role="img" aria-label="THREADLINE Standard Issue White Crew-Neck T-Shirt studio illustration">
+            <defs>
+              <linearGradient id="teeShade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+              </linearGradient>
+              <filter id="teeShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+            <ellipse cx="160" cy="276" rx="76" ry="10" fill="#cbd5e1"/>
+            <g filter="url(#teeShadow)">
+              <path d="M96 42 L126 32 Q160 52 194 32 L224 42 L288 86 L258 130 L224 108 L224 256 L96 256 L96 108 L62 130 L32 86 Z" fill="url(#teeShade)" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M126 32 Q160 56 194 32" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+              <path d="M129 34 Q160 52 191 34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="112" y1="115" x2="112" y2="238" stroke="#e2e8f0" stroke-width="2"/>
+              <line x1="208" y1="115" x2="208" y2="238" stroke="#e2e8f0" stroke-width="2"/>
+              <line x1="96" y1="246" x2="224" y2="246" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </g>
+          </svg>
         </div>
-        <svg viewBox="0 0 320 300" style="width: 100%; height: auto; display: block;" role="img" aria-label="THREADLINE Standard Issue White Crew-Neck T-Shirt studio illustration">
-          <defs>
-            <linearGradient id="teeShade" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="70%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#e2e8f0"/>
-            </linearGradient>
-            <filter id="teeShadow" x="-10%" y="-10%" width="120%" height="125%">
-              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.14"/>
-            </filter>
-          </defs>
-          <ellipse cx="160" cy="276" rx="76" ry="10" fill="#cbd5e1"/>
-          <g filter="url(#teeShadow)">
-            <path d="M96 42 L126 32 Q160 52 194 32 L224 42 L288 86 L258 130 L224 108 L224 256 L96 256 L96 108 L62 130 L32 86 Z" fill="url(#teeShade)" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M126 32 Q160 56 194 32" fill="none" stroke="#cbd5e1" stroke-width="5"/>
-            <path d="M129 34 Q160 52 191 34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="112" y1="115" x2="112" y2="238" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="208" y1="115" x2="208" y2="238" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="96" y1="246" x2="224" y2="246" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-          </g>
-        </svg>
-      </div>
 
-      <div>
-        <p style="font-family: monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: #38bdf8; margin: 0;">
-          ● MADE FOR DESK WORK &amp; CLASS DAYS
-        </p>
-        <h1 class="THREADLINE-slogan">
-          Long day on screen?
-          <span>Keep the uniform simple.</span>
-        </h1>
-        <p style="color: #cbd5e1; font-size: 1.05rem; margin: 0 0 0.75rem;">
-          One plain white crew-neck tee. Zero logos, zero guesswork—built for students and remote workers who want a repeatable daily baseline.
-        </p>
-        <a href="#buy-panel" class="THREADLINE-jump">Pick your size &amp; checkout ↓</a>
-        <ul style="color: #e2e8f0; padding-left: 1.2rem; margin: 0.5rem 0 0; font-size: 0.95rem;">
-          <li>Morning standups and video calls first, campus lab right after.</li>
-          <li>S, M, L, XL in stock at a flat <strong>$38.00</strong> with reloadable demo checkout.</li>
-        </ul>
-      </div>
-    </section>
+        <div>
+          <p style="font-family: monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: #38bdf8; margin: 0;">
+            ● MADE FOR DESK WORK &amp; CLASS DAYS
+          </p>
+          <h1 class="THREADLINE-slogan">
+            Long day on screen?
+            <span>Keep the uniform simple.</span>
+          </h1>
+          <p style="color: #cbd5e1; font-size: 1.05rem; margin: 0 0 0.75rem;">
+            One plain white crew-neck tee. Zero logos, zero guesswork—built for students and remote workers who want a repeatable daily baseline.
+          </p>
+          <a href="#buy-panel" class="THREADLINE-jump">Pick your size &amp; checkout ↓</a>
+          <ul style="color: #e2e8f0; padding-left: 1.2rem; margin: 0.5rem 0 0; font-size: 0.95rem;">
+            <li>Morning standups and video calls first, campus lab right after.</li>
+            <li>S, M, L, XL in stock at a flat <strong>$38.00</strong> with reloadable demo checkout.</li>
+          </ul>
+        </div>
+      </section>
+
       <!-- Version B Story Section (Shown when Version B is active) -->
       <section id="story-frame" class="story-frame" aria-labelledby="story-heading" hidden>
         <p class="eyebrow">VERSION B // SAME SHIRT, AUDIENCE CONTEXT FIRST</p>
@@ -234,20 +378,20 @@
         </div>
 
         <!-- Right Column: Interactive Checkout & Persistent Order History -->
-          <section id="buy-panel" class="buy-panel" aria-labelledby="product-title">
-      <figure style="margin: 0 0 1rem; padding: 1.25rem; background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 10px; text-align: center;">
-        <svg width="210" height="190" viewBox="0 0 220 200" role="img" aria-label="THREADLINE Standard Issue White Crew-Neck T-Shirt technical silhouette">
-          <path d="M68 26 L88 20 Q110 34 132 20 L152 26 L196 56 L176 86 L154 72 L154 178 L66 178 L66 72 L44 86 L24 56 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M88 20 Q110 38 132 20" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
-          <line x1="66" y1="168" x2="154" y2="168" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="110" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e3a8a" font-weight="bold">THREADLINE // 001</text>
-          <text x="110" y="122" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">STANDARD WHITE CREW</text>
-        </svg>
-        <figcaption style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted);">
-          Baseline garment silhouette — verified fit &amp; dimensions only (unverified fabric claims excluded).
-        </figcaption>
-      </figure>
-      <p class="eyebrow">ISSUE 01 // STANDARD UNIFORM</p>
+        <section id="buy-panel" class="buy-panel" aria-labelledby="product-title">
+          <figure style="margin: 0 0 1rem; padding: 1.25rem; background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 10px; text-align: center;">
+            <svg width="210" height="190" viewBox="0 0 220 200" role="img" aria-label="THREADLINE Standard Issue White Crew-Neck T-Shirt technical silhouette">
+              <path d="M68 26 L88 20 Q110 34 132 20 L152 26 L196 56 L176 86 L154 72 L154 178 L66 178 L66 72 L44 86 L24 56 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M88 20 Q110 38 132 20" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+              <line x1="66" y1="168" x2="154" y2="168" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="110" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e3a8a" font-weight="bold">THREADLINE // 001</text>
+              <text x="110" y="122" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">STANDARD WHITE CREW</text>
+            </svg>
+            <figcaption style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted);">
+              Baseline garment silhouette — verified fit &amp; dimensions only (unverified fabric claims excluded).
+            </figcaption>
+          </figure>
+          <p class="eyebrow">ISSUE 01 // STANDARD UNIFORM</p>
           <h2 id="product-title">The Zero-Distraction White T-Shirt</h2>
           <p class="lead">
             Restrained, everyday baseline garment built for predictable fit and clear specifications. No seasonal graphics, no unverified performance claims.
@@ -327,8 +471,8 @@
 
             <button type="submit" class="btn-primary">Place Demo Order</button>
             <p style="margin: 0.65rem 0 0; font-size: 0.8rem; color: var(--muted);">
-            Simulated demo checkout — choose a size (S–XL) and enter any fake email (e.g., <code>demo@example.test</code>). No payment is collected; orders save to browser storage and persist after reload.
-          </p>
+              Simulated demo checkout — choose a size (S–XL) and enter any fake email (e.g., <code>demo@example.test</code>). No payment is collected; orders save to browser storage and persist after reload.
+            </p>
           </form>
 
           <div id="feedback-banner" role="status" aria-live="polite"></div>
@@ -344,6 +488,156 @@
       </div>
     </main>
 
+    <!-- Slide-Over Cart Drawer Backdrop & Panel -->
+    <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+    <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+      <div class="cart-drawer-header">
+        <h2 id="cart-drawer-title">Your cart</h2>
+        <button type="button" id="cart-close" class="cart-close-btn" aria-label="Close cart">&times;</button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-totals">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Demo shipping</span>
+          <span>$0.00</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <form id="cart-checkout-form" class="cart-checkout-form" novalidate>
+        <label for="cart-email" class="field-label">Email (use a fake one)</label>
+        <input type="email" id="cart-email" class="control-input" placeholder="demo@example.test" required />
+        <button type="submit" class="btn-checkout-primary">Checkout</button>
+        <button type="button" id="cart-apple-pay" class="btn-apple-pay">Apple Pay (demo)</button>
+        <p class="cart-disclaimer">
+          Demo only. Real Apple Pay needs an Apple merchant account. Nothing is charged.
+        </p>
+      </form>
+    </aside>
+
     <script src="./shop.js"></script>
+    <script>
+      (() => {
+        const CART_KEY = "threadline_cart_v1";
+        const UNIT_PRICE = 38;
+
+        const drawer = document.getElementById("cart-drawer");
+        const backdrop = document.getElementById("cart-backdrop");
+        const closeBtn = document.getElementById("cart-close");
+        const openBtn = document.getElementById("open-cart-btn");
+        const itemsEl = document.getElementById("cart-items");
+        const subtotalEl = document.getElementById("cart-subtotal");
+        const totalEl = document.getElementById("cart-total");
+        const navCountEl = document.getElementById("nav-cart-count");
+        const checkoutForm = document.getElementById("cart-checkout-form");
+        const applePayBtn = document.getElementById("cart-apple-pay");
+
+        const loadCart = () => JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        const saveCart = (cart) => localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+        const openDrawer = () => {
+          drawer.hidden = false;
+          backdrop.hidden = false;
+        };
+
+        const closeDrawer = () => {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        };
+
+        const renderCart = () => {
+          const cart = loadCart();
+          const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+          const subtotal = totalQty * UNIT_PRICE;
+
+          navCountEl.textContent = totalQty;
+          subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+          totalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+          if (cart.length === 0) {
+            itemsEl.innerHTML = `<p class="cart-item-meta">Your cart is empty. Pick a size and add a tee.</p>`;
+            return;
+          }
+
+          itemsEl.innerHTML = cart
+            .map(
+              (item, i) => `
+              <div class="cart-item-row">
+                <div>
+                  <p class="cart-item-title">THREADLINE Tee · Size ${item.size}</p>
+                  <p class="cart-item-meta">Quantity: ${item.qty}</p>
+                </div>
+                <div style="text-align: right;">
+                  <p class="cart-item-title">$${(item.qty * UNIT_PRICE).toFixed(2)}</p>
+                  <button type="button" class="cart-remove-btn" data-remove="${i}">Remove</button>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          itemsEl.querySelectorAll("[data-remove]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const updated = loadCart();
+              updated.splice(Number(btn.dataset.remove), 1);
+              saveCart(updated);
+              renderCart();
+            });
+          });
+        };
+
+        // Add item to cart and open drawer when placing a demo order
+        const mainForm = document.getElementById("checkout-form");
+        if (mainForm) {
+          mainForm.addEventListener("submit", () => {
+            const sizeInput = mainForm.querySelector('input[name="size"]:checked');
+            const qty = Number(document.getElementById("quantity").value || 1);
+            if (!sizeInput) return;
+
+            const cart = loadCart();
+            cart.push({ size: sizeInput.value, qty });
+            saveCart(cart);
+            renderCart();
+            openDrawer();
+          });
+        }
+
+        openBtn?.addEventListener("click", () => {
+          renderCart();
+          openDrawer();
+        });
+        closeBtn.addEventListener("click", closeDrawer);
+        backdrop.addEventListener("click", closeDrawer);
+
+        const completeDemoOrder = (method) => {
+          const cart = loadCart();
+          if (cart.length === 0) return alert("Add a shirt to your cart first.");
+          const email = document.getElementById("cart-email").value.trim() || "demo@example.test";
+          alert(`Demo ${method} order placed for ${email}! (Nothing was charged.)`);
+          saveCart([]);
+          renderCart();
+          closeDrawer();
+        };
+
+        checkoutForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          completeDemoOrder("Checkout");
+        });
+
+        applePayBtn.addEventListener("click", () => completeDemoOrder("Apple Pay"));
+
+        renderCart();
+      })();
+    </script>
   </body>
 </html>
