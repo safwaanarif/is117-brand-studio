@@ -3,100 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NULLSET — The Zero-Distraction White T-Shirt (Build A/B)</title>
+    <title>THREADLINE — Everyday Heavyweight Tee (Build A/B)</title>
     <link rel="stylesheet" href="./styles.css" />
-    <style>
-      body {
-        background: #0b2532 !important;
-        background-image: none !important;
-        color: #f8fafc !important;
-      }
-      header {
-        background: #071922 !important;
-        border-bottom: 1px solid #1e3a4c !important;
-      }
-      header a, header .brand, header span {
-        color: #f8fafc !important;
-      }
-      .ab-banner {
-        background: #0f3443 !important;
-        border-bottom: 2px solid #2dd4bf !important;
-        color: #f8fafc !important;
-      }
-      .ab-banner span, .ab-banner p {
-        color: #cbd5e1 !important;
-      }
-      .nullset-hero {
-        display: grid !important;
-        grid-template-columns: 1fr 1.1fr !important;
-        gap: 2rem !important;
-        align-items: center !important;
-        background: #103242 !important;
-        border: 1px solid #1e4e63 !important;
-        border-radius: 16px !important;
-        padding: 2rem !important;
-        margin: 1.5rem 0 2rem !important;
-        box-shadow: 0 18px 40px rgba(3, 12, 18, 0.5) !important;
-      }
-      @media (max-width: 768px) {
-        .nullset-hero {
-          grid-template-columns: 1fr !important;
-          padding: 1.25rem !important;
-        }
-      }
-      .nullset-mockup-card {
-        background: #e8ecef !important;
-        border-radius: 12px !important;
-        padding: 1.25rem !important;
-        color: #0f172a !important;
-      }
-      .nullset-mockup-meta {
-        display: flex !important;
-        justify-content: space-between !important;
-        font-family: monospace !important;
-        font-size: 0.75rem !important;
-        font-weight: 700 !important;
-        color: #334155 !important;
-        margin-bottom: 0.5rem !important;
-      }
-      .nullset-slogan {
-        font-size: clamp(2.1rem, 4.4vw, 3.2rem) !important;
-        font-weight: 900 !important;
-        line-height: 1.05 !important;
-        letter-spacing: -0.03em !important;
-        margin: 0.5rem 0 1rem !important;
-        color: #ffffff !important;
-      }
-      .nullset-slogan span {
-        display: block !important;
-        color: #2dd4bf !important;
-      }
-      .nullset-jump {
-        display: inline-block !important;
-        background: #2dd4bf !important;
-        color: #042f2e !important;
-        font-weight: 800 !important;
-        padding: 0.65rem 1.15rem !important;
-        border-radius: 8px !important;
-        text-decoration: none !important;
-        margin: 0.5rem 0 1rem !important;
-      }
-      .nullset-jump:hover {
-        background: #5eead4 !important;
-      }
-      .buy-panel, .story-frame, .history-panel, .spec-card, .garment-card, section[class*="panel"] {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border-top: 4px solid #0d9488 !important;
-      }
-    </style>
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand-mark" href="./index.html">
           <span class="brand-box" aria-hidden="true"></span>
-          <span>NULLSET</span>
+          <span>THREADLINE</span>
         </a>
         <nav class="top-nav" aria-label="Primary">
           <a href="./index.html">Storefront</a>
@@ -111,7 +26,7 @@
         <span class="ab-label">Review 3 · Build A/B Comparison Mode</span>
         <div class="ab-buttons" role="group" aria-label="Switch Storefront Version">
           <button type="button" id="btn-version-a" class="ab-btn" aria-pressed="true">
-            Version A: Spec-First Storefront
+            Version A: Interactive Merch Hero
           </button>
           <button type="button" id="btn-version-b" class="ab-btn" aria-pressed="false">
             Version B: Context &amp; Audience First
@@ -121,64 +36,84 @@
     </div>
 
     <main class="container">
-      <section class="nullset-hero" aria-label="NULLSET Storefront Hero">
-      <div class="nullset-mockup-card">
-        <div class="nullset-mockup-meta">
-          <span>NULLSET / 001</span>
-          <span>DESK TO CAMPUS</span>
+      <!-- Interactive Split Hero -->
+      <section class="hero-stage" aria-label="THREADLINE Interactive Storefront Hero">
+        <div class="tee-stage">
+          <span id="stage-badge" class="stage-badge">THREADLINE / 001 · WASHED BONE</span>
+          <svg class="tee-svg" viewBox="0 0 320 300" role="img" aria-label="Interactive THREADLINE crew-neck T-shirt preview">
+            <defs>
+              <filter id="teeShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#18181b" flood-opacity="0.14" />
+              </filter>
+            </defs>
+            <ellipse cx="160" cy="276" rx="76" ry="10" fill="rgba(24,24,27,0.1)" />
+            <g filter="url(#teeShadow)">
+              <path
+                class="garment-body"
+                d="M96 42 L126 32 Q160 52 194 32 L224 42 L288 86 L258 130 L224 108 L224 256 L96 256 L96 108 L62 130 L32 86 Z"
+                fill="#F3EFE6"
+                stroke="#D6D1C4"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path d="M126 32 Q160 56 194 32" fill="none" stroke="rgba(24,24,27,0.16)" stroke-width="5" />
+              <line x1="112" y1="115" x2="112" y2="238" stroke="rgba(24,24,27,0.06)" stroke-width="2" />
+              <line x1="208" y1="115" x2="208" y2="238" stroke="rgba(24,24,27,0.06)" stroke-width="2" />
+              <line x1="96" y1="246" x2="224" y2="246" stroke="rgba(24,24,27,0.12)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text id="chest-graphic" x="176" y="108" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#18181b">THREADLINE®</text>
+            </g>
+          </svg>
         </div>
-        <svg viewBox="0 0 320 300" style="width: 100%; height: auto; display: block;" role="img" aria-label="NULLSET Standard Issue White Crew-Neck T-Shirt studio illustration">
-          <defs>
-            <linearGradient id="teeShade" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="70%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#e2e8f0"/>
-            </linearGradient>
-            <filter id="teeShadow" x="-10%" y="-10%" width="120%" height="125%">
-              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.14"/>
-            </filter>
-          </defs>
-          <ellipse cx="160" cy="276" rx="76" ry="10" fill="#cbd5e1"/>
-          <g filter="url(#teeShadow)">
-            <path d="M96 42 L126 32 Q160 52 194 32 L224 42 L288 86 L258 130 L224 108 L224 256 L96 256 L96 108 L62 130 L32 86 Z" fill="url(#teeShade)" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M126 32 Q160 56 194 32" fill="none" stroke="#cbd5e1" stroke-width="5"/>
-            <path d="M129 34 Q160 52 191 34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="112" y1="115" x2="112" y2="238" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="208" y1="115" x2="208" y2="238" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="96" y1="246" x2="224" y2="246" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-          </g>
-        </svg>
-      </div>
 
-      <div>
-        <p style="font-family: monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: #38bdf8; margin: 0;">
-          ● MADE FOR DESK WORK &amp; CLASS DAYS
-        </p>
-        <h1 class="nullset-slogan">
-          Long day on screen?
-          <span>Keep the uniform simple.</span>
-        </h1>
-        <p style="color: #cbd5e1; font-size: 1.05rem; margin: 0 0 0.75rem;">
-          One plain white crew-neck tee. Zero logos, zero guesswork—built for students and remote workers who want a repeatable daily baseline.
-        </p>
-        <a href="#buy-panel" class="nullset-jump">Pick your size &amp; checkout ↓</a>
-        <ul style="color: #e2e8f0; padding-left: 1.2rem; margin: 0.5rem 0 0; font-size: 0.95rem;">
-          <li>Morning standups and video calls first, campus lab right after.</li>
-          <li>S, M, L, XL in stock at a flat <strong>$38.00</strong> with reloadable demo checkout.</li>
-        </ul>
-      </div>
-    </section>
+        <div>
+          <p class="eyebrow">● THREADLINE ESSENTIALS // ISSUE 01</p>
+          <h1>Built for the daily rotation.</h1>
+          <p class="lead">
+            One repeatable crew-neck tee in four everyday colorways. Switch colors, toggle the chest mark, or use the fit helper below before picking your size.
+          </p>
+
+          <div>
+            <strong style="font-size: 0.9rem;">1. Colorway:</strong>
+            <span id="color-label" style="color: var(--muted); font-size: 0.9rem;">Washed Bone</span>
+            <div class="swatch-row" role="radiogroup" aria-label="Select T-Shirt Color">
+              <button type="button" class="swatch-btn" style="background: #F3EFE6;" data-color="#F3EFE6" data-stroke="#D6D1C4" data-name="Washed Bone" data-ink="#18181b" aria-label="Washed Bone" aria-checked="true"></button>
+              <button type="button" class="swatch-btn" style="background: #1F2421;" data-color="#1F2421" data-stroke="#111312" data-name="Vintage Charcoal" data-ink="#F8F7F4" aria-label="Vintage Charcoal" aria-checked="false"></button>
+              <button type="button" class="swatch-btn" style="background: #2D4739;" data-color="#2D4739" data-stroke="#1E3127" data-name="Forest Pine" data-ink="#F8F7F4" aria-label="Forest Pine" aria-checked="false"></button>
+              <button type="button" class="swatch-btn" style="background: #D95D39;" data-color="#D95D39" data-stroke="#B84726" data-name="Terracotta Clay" data-ink="#FFFFFF" aria-label="Terracotta Clay" aria-checked="false"></button>
+            </div>
+          </div>
+
+          <div>
+            <strong style="font-size: 0.9rem;">2. Chest Detail:</strong>
+            <div class="toggle-row">
+              <button type="button" class="pill-btn active" data-graphic="THREADLINE®">Minimal Chest Mark</button>
+              <button type="button" class="pill-btn" data-graphic="">Clean Blank</button>
+            </div>
+          </div>
+
+          <div>
+            <strong style="font-size: 0.9rem;">3. Quick Fit Helper:</strong>
+            <div class="toggle-row">
+              <button type="button" class="pill-btn" data-rec="M">True-to-Size (Highlights M)</button>
+              <button type="button" class="pill-btn" data-rec="L">Boxy / Oversized (Highlights L)</button>
+            </div>
+          </div>
+
+          <a href="#buy-panel" class="btn-secondary" style="margin-top: 0.35rem;">Skip to size &amp; checkout ↓</a>
+        </div>
+      </section>
+
       <!-- Version B Story Section (Shown when Version B is active) -->
       <section id="story-frame" class="story-frame" aria-labelledby="story-heading" hidden>
         <p class="eyebrow">VERSION B // SAME SHIRT, AUDIENCE CONTEXT FIRST</p>
-        <h2 id="story-heading" style="margin: 0 0 0.5rem;">Why One Standard White Crew-Neck?</h2>
+        <h2 id="story-heading" style="margin: 0 0 0.5rem;">Why One Everyday Crew-Neck?</h2>
         <p style="margin: 0; color: var(--muted);">
-          Instead of chasing seasonal drops or inflated fabric claims, NULLSET focuses on a single repeatable baseline garment. Compare how it fits your daily routine before selecting a size below.
+          Instead of chasing seasonal drops or inflated fabric claims, THREADLINE focuses on a single repeatable baseline garment. Compare how it fits your daily routine before selecting a size below.
         </p>
         <div class="story-grid">
           <div class="story-card">
             <h3>For Remote Technical Workflows</h3>
-            <p>Eliminates morning wardrobe friction with a clean, neutral crew-neck silhouette suited for video calls and desk focus.</p>
+            <p>Removes morning wardrobe friction with a clean, neutral crew-neck silhouette suited for video calls and desk focus.</p>
           </div>
           <div class="story-card">
             <h3>For Campus &amp; Daily Repetition</h3>
@@ -192,21 +127,21 @@
         <div>
           <div class="garment-card">
             <div class="garment-canvas">
-              <svg viewBox="0 0 220 200" role="img" aria-label="Technical flat schematic of the NULLSET white crew-neck T-shirt">
+              <svg viewBox="0 0 220 200" role="img" aria-label="Technical flat schematic of the THREADLINE crew-neck T-shirt">
                 <path
                   d="M65 22 L88 14 Q110 26 132 14 L155 22 L202 54 L182 86 L156 68 L156 184 L64 184 L64 68 L38 86 L18 54 Z"
                   fill="#ffffff"
-                  stroke="#2b3a42"
+                  stroke="#18181b"
                   stroke-width="3"
                   stroke-linejoin="round"
                 />
-                <path d="M88 14 Q110 34 132 14" fill="none" stroke="#2b3a42" stroke-width="2.5" />
+                <path d="M88 14 Q110 34 132 14" fill="none" stroke="#18181b" stroke-width="2.5" />
                 <line x1="64" y1="174" x2="156" y2="174" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3" />
               </svg>
             </div>
-            <span class="sku-tag">SKU: NS-001 // OPTICAL WHITE</span>
+            <span class="sku-tag" id="spec-sku">SKU: TL-001 // WASHED BONE</span>
             <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
-              Technical flat illustration — single baseline SKU
+              Technical flat illustration — single baseline block
             </p>
           </div>
 
@@ -214,8 +149,8 @@
             <h2 id="specs-heading">Verified Baseline Specifications</h2>
             <dl class="spec-list">
               <div class="spec-item">
-                <dt>Colorway</dt>
-                <dd>Optical White (Single SKU)</dd>
+                <dt>Active Colorway</dt>
+                <dd id="spec-color">Washed Bone (4 options available)</dd>
               </div>
               <div class="spec-item">
                 <dt>Construction</dt>
@@ -234,23 +169,11 @@
         </div>
 
         <!-- Right Column: Interactive Checkout & Persistent Order History -->
-          <section id="buy-panel" class="buy-panel" aria-labelledby="product-title">
-      <figure style="margin: 0 0 1rem; padding: 1.25rem; background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 10px; text-align: center;">
-        <svg width="210" height="190" viewBox="0 0 220 200" role="img" aria-label="NULLSET Standard Issue White Crew-Neck T-Shirt technical silhouette">
-          <path d="M68 26 L88 20 Q110 34 132 20 L152 26 L196 56 L176 86 L154 72 L154 178 L66 178 L66 72 L44 86 L24 56 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M88 20 Q110 38 132 20" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
-          <line x1="66" y1="168" x2="154" y2="168" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="110" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e3a8a" font-weight="bold">NULLSET // 001</text>
-          <text x="110" y="122" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">STANDARD WHITE CREW</text>
-        </svg>
-        <figcaption style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted);">
-          Baseline garment silhouette — verified fit &amp; dimensions only (unverified fabric claims excluded).
-        </figcaption>
-      </figure>
-      <p class="eyebrow">ISSUE 01 // STANDARD UNIFORM</p>
-          <h2 id="product-title">The Zero-Distraction White T-Shirt</h2>
+        <section id="buy-panel" class="buy-panel" aria-labelledby="product-title">
+          <p class="eyebrow">ISSUE 01 // EVERYDAY ROTATION</p>
+          <h2 id="product-title" style="margin: 0 0 0.75rem; font-size: 1.75rem;">The Everyday Crew-Neck T-Shirt</h2>
           <p class="lead">
-            Restrained, everyday baseline garment built for predictable fit and clear specifications. No seasonal graphics, no unverified performance claims.
+            Restrained baseline garment built for predictable fit and clear specifications. No seasonal hype, no unverified performance claims.
           </p>
 
           <div class="price-row">
@@ -263,19 +186,19 @@
               <legend class="field-label">1. Select Size</legend>
               <span class="field-hint">Standard unisex block. Choose a size before placing a demo order.</span>
               <div class="size-options">
-                <label class="size-option">
+                <label class="size-option" data-size="S">
                   <input type="radio" name="size" value="S" />
                   <span>S</span>
                 </label>
-                <label class="size-option">
+                <label class="size-option" data-size="M">
                   <input type="radio" name="size" value="M" />
                   <span>M</span>
                 </label>
-                <label class="size-option">
+                <label class="size-option" data-size="L">
                   <input type="radio" name="size" value="L" />
                   <span>L</span>
                 </label>
-                <label class="size-option">
+                <label class="size-option" data-size="XL">
                   <input type="radio" name="size" value="XL" />
                   <span>XL</span>
                 </label>
@@ -327,8 +250,8 @@
 
             <button type="submit" class="btn-primary">Place Demo Order</button>
             <p style="margin: 0.65rem 0 0; font-size: 0.8rem; color: var(--muted);">
-            Simulated demo checkout — choose a size (S–XL) and enter any fake email (e.g., <code>demo@example.test</code>). No payment is collected; orders save to browser storage and persist after reload.
-          </p>
+              Simulated demo checkout — choose a size (S–XL) and enter any fake email (e.g., <code>demo@example.test</code>). No payment is collected; orders save to browser storage and persist after reload.
+            </p>
           </form>
 
           <div id="feedback-banner" role="status" aria-live="polite"></div>
@@ -345,5 +268,48 @@
     </main>
 
     <script src="./shop.js"></script>
+    <script>
+      // Interactive colorway swatches
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.swatch-btn').forEach((b) => b.setAttribute('aria-checked', 'false'));
+          btn.setAttribute('aria-checked', 'true');
+
+          const bodyPath = document.querySelector('.garment-body');
+          bodyPath.setAttribute('fill', btn.dataset.color);
+          bodyPath.setAttribute('stroke', btn.dataset.stroke);
+
+          document.getElementById('chest-graphic').setAttribute('fill', btn.dataset.ink);
+          document.getElementById('color-label').textContent = btn.dataset.name;
+          document.getElementById('stage-badge').textContent = `THREADLINE / 001 · ${btn.dataset.name.toUpperCase()}`;
+          document.getElementById('spec-sku').textContent = `SKU: TL-001 // ${btn.dataset.name.toUpperCase()}`;
+          document.getElementById('spec-color').textContent = `${btn.dataset.name} (4 options available)`;
+        });
+      });
+
+      // Chest detail toggle (Minimal Mark vs. Blank)
+      document.querySelectorAll('[data-graphic]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-graphic]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('chest-graphic').textContent = btn.dataset.graphic;
+        });
+      });
+
+      // Quick Fit Helper pulse animation
+      document.querySelectorAll('[data-rec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-rec]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = document.querySelector(`.size-option[data-size="${btn.dataset.rec}"]`);
+          if (target) {
+            target.classList.remove('recommended');
+            void target.offsetWidth; // trigger reflow to restart animation
+            target.classList.add('recommended');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+    </script>
   </body>
 </html>
